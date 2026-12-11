@@ -168,6 +168,7 @@
                 <configuration>
                     <release>${java.version}</release>
                     <compilerArgs>
+                        <arg>-Xdoclint:accessibility/private,html/private,reference/private,syntax/private</arg>
                         <arg>-Xlint:deprecation</arg>
                         <arg>-Xlint:unchecked</arg>
                     </compilerArgs>

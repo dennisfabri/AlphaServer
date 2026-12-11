@@ -1,7 +1,3 @@
-/*
- * Created on 21.01.2005
- */
-
 package de.dm.collector.http;
 
 import java.io.BufferedReader;
