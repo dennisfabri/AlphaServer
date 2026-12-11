@@ -48,9 +48,6 @@ import gnu.io.UnsupportedCommOperationException;
 
 public final class JCollector extends JFrame {
 
-    /**
-     * 
-     */
     private static final long serialVersionUID = -5714209912532213413L;
     private JLabel label1 = new JLabel();
     private JPanel port1;
