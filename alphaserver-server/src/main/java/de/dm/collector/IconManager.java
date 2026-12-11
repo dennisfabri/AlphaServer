@@ -1,6 +1,3 @@
-/*
- * Created on 17.02.2004
- */
 package de.dm.collector;
 
 import java.awt.Image;
@@ -15,10 +12,6 @@ import javax.swing.ImageIcon;
 
 import de.df.jutils.gui.util.AIconBundle;
 
-/**
- * @author Dennis Fabri
- * @date 17.02.2004
- */
 public final class IconManager {
 
     static ResourceBundle names;

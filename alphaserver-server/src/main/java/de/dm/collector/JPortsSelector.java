@@ -20,9 +20,6 @@ import gnu.io.UnsupportedCommOperationException;
 
 public final class JPortsSelector extends JFrame {
 
-    /**
-     * 
-     */
     private static final long serialVersionUID = -273137907841131901L;
     JComboBox<String> port1;
     JComboBox<String> port2;

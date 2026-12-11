@@ -10,9 +10,6 @@ import de.df.jutils.gui.layout.FormLayoutUtils;
 
 public class JMultiLabel extends JPanel {
 
-    /**
-     * 
-     */
     private static final long serialVersionUID = -7584668506694301078L;
     private final JLabel[] text;
 

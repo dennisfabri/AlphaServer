@@ -1,6 +1,3 @@
-/**
- * 
- */
 package de.dm.ares.data;
 
 public enum LaneStatus {

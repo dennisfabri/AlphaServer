@@ -9,9 +9,6 @@ import de.df.jutils.util.StringTools;
 
 public class Lane implements Serializable {
 
-    /**
-     * 
-     */
     private static final long serialVersionUID = -7389645818914972121L;
 
     @XStreamAsAttribute
