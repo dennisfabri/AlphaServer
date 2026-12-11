@@ -1,6 +1,3 @@
-/*
- * Created on 17.02.2004
- */
 package de.dm.collector;
 
 import java.awt.Image;
