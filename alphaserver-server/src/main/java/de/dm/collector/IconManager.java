@@ -12,10 +12,6 @@ import javax.swing.ImageIcon;
 
 import de.df.jutils.gui.util.AIconBundle;
 
-/**
- * @author Dennis Fabri
- * @date 17.02.2004
- */
 public final class IconManager {
 
     static ResourceBundle names;
