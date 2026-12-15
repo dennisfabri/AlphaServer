@@ -62,11 +62,12 @@ multi-module project (Java 25, root `pom.xml`, groupId `de.dennisfabri.alphaserv
 - **Comments**: do not write a comment unless it provides benefit on its own — standing alone, with no other context,
   it must tell the reader something they could not already get from the code around it (names, types, structure, a
   nearby signature). A comment that restates what the code does, restates a parameter's name/type/default in prose, or
-  explains something inferable in a few seconds of reading does not clear this bar. The only comments that clear it: a
-  hidden constraint, a subtle invariant, or a workaround for a specific bug that isn't obvious from the code itself.
-  When in doubt, don't add the comment. This is a hard rule, not a default that yields to matching a file's existing
-  style — a comment already present in a file is not evidence it belongs there. Whenever you touch a file or area of
-  code, also remove any existing comment in that area that fails this test.
+  explains something inferable in a few seconds of reading does not clear this bar — do not write it. The only comments
+  that clear it: a hidden constraint, a subtle invariant, or a workaround for a specific bug that isn't obvious from the
+  code itself. When in doubt, don't add the comment. This is a hard rule, not a default that yields to convenience or to
+  matching a file's existing style — a comment already present in a file is not evidence it belongs there. Whenever you
+  touch a file or area of code, also remove any existing comment in that area that fails this test; do not leave it in
+  place because it predates this rule or because removing it feels out of scope.
 - **PTDD (Predictive TDD)**: follow Red-Green-Refactor, but make two predictions explicit. Before writing a test, state
   precisely what the code should do and how you'll observe it (e.g. Given-When-Then). Before running a newly written or
   adjusted test, predict exactly how it will fail; if the actual failure differs, or the test passes unexpectedly, stop
