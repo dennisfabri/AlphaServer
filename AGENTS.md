@@ -57,6 +57,14 @@ multi-module project (Java 25, root `pom.xml`, groupId `de.dennisfabri.alphaserv
   protocol handling belong in plain classes that run without hardware or a display; use recorded data from `data/` only
   for manual checks, and small hand-made fixtures under `src/test/resources` for tests.
 
+## Documentation and Issues
+
+- `docs/issues/` tracks open findings from code work: one self-contained file per issue, listed in
+  `docs/issues/README.md` with severity and size. When the issue is fixed and verified, delete its file and its row —
+  the commit that fixes it is the record.
+- `docs/chores/` tracks planned clean-ups that are not bugs, with the same rules: one file per chore, listed in
+  `docs/chores/README.md` with severity and size, deleted once done.
+
 ## Coding Standards
 
 - **Comments**: do not write a comment unless it provides benefit on its own — standing alone, with no other context,
