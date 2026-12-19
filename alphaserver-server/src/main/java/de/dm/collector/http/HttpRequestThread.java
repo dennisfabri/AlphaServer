@@ -107,10 +107,8 @@ class HttpRequestThread extends Thread {
                 socket.close();
             }
         } catch (IOException e) {
-            // Nothing to do
             log.error("Could not send HTTP error response", e);
         } catch (RuntimeException e) {
-            // Nothing to do
             log.error("HTTP request failed", e);
         }
     }

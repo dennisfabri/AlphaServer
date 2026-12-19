@@ -141,7 +141,6 @@ public final class FileReader {
                     ts.store(Index.TimeInserted, TimeType.Finish, event, heat, lane, Integer.parseInt(btm),
                             LaneStatus.RaceTimes);
                 } catch (NumberFormatException nfe) {
-                    // Nothing to do
                     log.warn("Backuptime in unknown format: {}", btm);
                 }
             }
