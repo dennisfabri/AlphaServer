@@ -45,8 +45,11 @@ import de.dm.comm.NRJavaSerialPortReader;
 import de.dm.comm.PortReader;
 import gnu.io.PortInUseException;
 import gnu.io.UnsupportedCommOperationException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public final class JCollector extends JFrame {
+    private static final Logger logger = LoggerFactory.getLogger(JCollector.class);
 
     private static final long serialVersionUID = -5714209912532213413L;
     private JLabel label1 = new JLabel();
@@ -127,7 +130,7 @@ public final class JCollector extends JFrame {
             try {
                 dl1.close();
             } catch (IOException e) {
-                e.printStackTrace();
+                logger.error("Could not close data log", e);
             }
         }
         System.exit(0);
@@ -176,7 +179,7 @@ public final class JCollector extends JFrame {
             try {
                 d.remove(1000, d.getLength() - 1000);
             } catch (BadLocationException e) {
-                e.printStackTrace();
+                logger.error("Could not trim heat log", e);
             }
         }
 
@@ -185,7 +188,7 @@ public final class JCollector extends JFrame {
         try {
             d.insertString(0, sb.toString(), null);
         } catch (BadLocationException e) {
-            e.printStackTrace();
+            logger.error("Could not append to heat log", e);
         }
         sb.setLength(0);
     }
@@ -207,6 +210,7 @@ public final class JCollector extends JFrame {
     }
 
     private final class CollectorDataListener implements DataListener {
+        private final Logger log = LoggerFactory.getLogger(CollectorDataListener.class);
 
         private final PortReader in;
         private final JLabel text;
@@ -244,7 +248,7 @@ public final class JCollector extends JFrame {
                         try {
                             mr.push(b);
                         } catch (Exception e) {
-                            e.printStackTrace();
+                            logger.error("Could not process received data", e);
                         }
                     }
                     if (curr != last) {
@@ -254,7 +258,7 @@ public final class JCollector extends JFrame {
                     count++;
                     counter.setText("" + count);
                 } catch (IOException e) {
-                    e.printStackTrace();
+                    logger.error("Could not read from serial port", e);
                 }
             }
         }
@@ -280,7 +284,7 @@ public final class JCollector extends JFrame {
                 FileInputStream fis = new FileInputStream(name);
                 Heat[] heats = (Heat[]) x.fromXML(fis);
                 if (heats == null) {
-                    System.err.println("File " + name + " could not be read.");
+                    logger.warn("File {} could not be read.", name);
                 }
                 fis.close();
                 // mr.getTimeStorage().setHeats(heats);
@@ -288,7 +292,7 @@ public final class JCollector extends JFrame {
             } catch (FileNotFoundException fnfe) {
                 // Nothing to do
             } catch (IOException io) {
-                io.printStackTrace();
+                logger.error("Could not read heats", io);
             }
         }
         return null;
@@ -303,14 +307,14 @@ public final class JCollector extends JFrame {
                 stream.toXML(heats, fos);
                 fos.close();
             } catch (IOException ioe) {
-                ioe.printStackTrace();
+                logger.error("Could not write heats", ioe);
             }
         }
     }
 
     private static void readFile(JCollector collector, MessageReader mr) {
         while (true) {
-            System.out.println("Read");
+            logger.debug("Reading file");
             mr.getTimeStorage().clear();
             // FileReader.read(FileReader.file1, 1, mr.getTimeStorage());
             // FileReader.read("Z:\\DM-Einzel1\\LSTRSLT.TXT", 0, mr.getTimeStorage());
@@ -344,7 +348,7 @@ public final class JCollector extends JFrame {
     void connectI() {
         try {
             String port = JPortSelector.selectPort(this);
-            System.out.println(port);
+            logger.info("Selected port: {}", port);
 
             port1.setBorder(BorderUtils.createLabeledBorder(port));
 
@@ -390,13 +394,13 @@ public final class JCollector extends JFrame {
                 return;
             }
         } catch (PortInUseException piu) {
-            piu.printStackTrace();
+            logger.error("Serial port is in use", piu);
         } catch (IOException e) {
-            e.printStackTrace();
+            logger.error("Could not connect to serial port", e);
         } catch (TooManyListenersException e) {
-            e.printStackTrace();
+            logger.error("Could not connect to serial port", e);
         } catch (UnsupportedCommOperationException e) {
-            e.printStackTrace();
+            logger.error("Serial port does not support the communication settings", e);
         }
     }
 }

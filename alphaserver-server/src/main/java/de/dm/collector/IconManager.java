@@ -11,8 +11,11 @@ import java.util.ResourceBundle;
 import javax.swing.ImageIcon;
 
 import de.df.jutils.gui.util.AIconBundle;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public final class IconManager {
+    private static final Logger log = LoggerFactory.getLogger(IconManager.class);
 
     static ResourceBundle names;
 
@@ -40,7 +43,7 @@ public final class IconManager {
                 return icons.getIcon(name, size);
             }
         } catch (RuntimeException re) {
-            re.printStackTrace();
+            log.error("Could not load icon", re);
             return null;
         }
     }
@@ -60,7 +63,7 @@ public final class IconManager {
                 return new ImageIcon(Toolkit.getDefaultToolkit().getImage(getUserDir() + names.getString(name)));
             }
         } catch (RuntimeException re) {
-            re.printStackTrace();
+            log.error("Could not load image", re);
             return null;
         }
     }

@@ -11,8 +11,11 @@ import gnu.io.PortInUseException;
 import gnu.io.SerialPort;
 import gnu.io.SerialPortEvent;
 import gnu.io.UnsupportedCommOperationException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class NRJavaSerialPortReader implements PortReader {
+    private static final Logger log = LoggerFactory.getLogger(NRJavaSerialPortReader.class);
 
     private SerialPort serialPort;
     InputStream inputStream;
@@ -27,7 +30,7 @@ public class NRJavaSerialPortReader implements PortReader {
             portId = (CommPortIdentifier) portList.nextElement();
             if (portId.getPortType() == CommPortIdentifier.PORT_SERIAL) {
                 if (portId.getName().equals(port)) {
-                    System.out.println("Found port: " + port);
+                    log.info("Found port: {}", port);
                     break;
                 }
             }
@@ -74,7 +77,7 @@ public class NRJavaSerialPortReader implements PortReader {
         } else if (mode == CommunicationMode.Quantum) {
             serialPort.setSerialPortParams(9600, SerialPort.DATABITS_8, SerialPort.STOPBITS_1, SerialPort.PARITY_NONE);
         }
-        System.out.println("Reading from port: " + port);
+        log.info("Reading from port: {}", port);
     }
 
     @Override
@@ -112,7 +115,7 @@ public class NRJavaSerialPortReader implements PortReader {
             try {
                 listener.dataAvailable();
             } catch (Exception e) {
-                e.printStackTrace();
+                log.error("Data listener failed", e);
             }
         }
     }

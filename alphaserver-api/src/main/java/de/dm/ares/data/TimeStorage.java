@@ -3,8 +3,11 @@ package de.dm.ares.data;
 import java.util.LinkedList;
 
 import de.dm.ares.data.event.HeatListener;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class TimeStorage {
+    private static final Logger log = LoggerFactory.getLogger(TimeStorage.class);
 
     private final LinkedList<Heat> heats;
     private Heat current;
@@ -27,7 +30,7 @@ public class TimeStorage {
                 l.newHeat(heat);
             }
         } catch (RuntimeException re) {
-            re.printStackTrace();
+            log.error("Heat listener failed", re);
         }
     }
 
@@ -41,13 +44,13 @@ public class TimeStorage {
                 l.finishedHeat(heat);
             }
         } catch (RuntimeException re) {
-            re.printStackTrace();
+            log.error("Heat listener failed", re);
         }
     }
 
     public void newHeat(int event, int heat) {
         if (current != null) {
-            System.out.println(current.toString());
+            log.debug("Heat {} of event {} finished", current.getHeat(), current.getEvent());
             fireFinishedHeatEvent(current);
         }
         synchronized (heats) {

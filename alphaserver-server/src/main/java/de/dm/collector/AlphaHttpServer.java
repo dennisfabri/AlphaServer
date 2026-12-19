@@ -10,8 +10,11 @@ import de.dm.ares.data.TimeStorage;
 import de.dm.ares.data.util.XStreamUtil;
 import de.dm.collector.http.HttpServerThread;
 import de.dm.collector.http.Request;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class AlphaHttpServer {
+    private static final Logger log = LoggerFactory.getLogger(AlphaHttpServer.class);
 
     private HttpServerThread server;
     private TimeStorage times;
@@ -21,7 +24,7 @@ public class AlphaHttpServer {
         try {
             server = new HttpServerThread(1999, this::getData);
         } catch (IOException ioe) {
-            ioe.printStackTrace();
+            log.error("Could not start HTTP server on port 1999", ioe);
             server = null;
         }
     }

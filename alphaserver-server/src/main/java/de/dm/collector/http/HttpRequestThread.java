@@ -11,7 +11,11 @@ import java.text.DateFormat;
 import java.util.Date;
 import java.util.StringTokenizer;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 class HttpRequestThread extends Thread {
+    private static final Logger log = LoggerFactory.getLogger(HttpRequestThread.class);
 
     private final byte[] empty = new byte[0];
 
@@ -89,7 +93,7 @@ class HttpRequestThread extends Thread {
                 }
                 socket.close();
             } catch (Exception e) {
-                e.printStackTrace();
+                log.error("HTTP request failed", e);
                 // geg. File Not Found-Meldung senden
                 // geg. Status-Zeile und Header senden
                 if (version.startsWith("HTTP/1")) {
@@ -103,11 +107,9 @@ class HttpRequestThread extends Thread {
                 socket.close();
             }
         } catch (IOException e) {
-            e.printStackTrace();
-            // Nothing to do
+            log.error("Could not send HTTP error response", e);
         } catch (RuntimeException e) {
-            e.printStackTrace();
-            // Nothing to do
+            log.error("HTTP request failed", e);
         }
     }
 
