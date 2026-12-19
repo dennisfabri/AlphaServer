@@ -1,5 +1,8 @@
 # AGENTS Guide
 
+**Deprecated:** AlphaServer is replaced by AlphaTiming (`../alphatimer`). Change it only where JAuswertung needs it until
+it is removed; findings in its code are not tracked and not reviewed.
+
 AlphaServer reads data from Omega timekeeping devices (Ares) at swimming events and passes it on. It is a Maven
 multi-module project (Java 25, root `pom.xml`, groupId `de.dennisfabri.alphaserver`). The workspace guide
 (`../AGENTS.md`) describes how it relates to the other projects.
@@ -56,14 +59,6 @@ multi-module project (Java 25, root `pom.xml`, groupId `de.dennisfabri.alphaserv
 - JUnit 6 (Jupiter) is configured; there are no tests yet. New code comes with tests, named `*Test`. Parsing and
   protocol handling belong in plain classes that run without hardware or a display; use recorded data from `data/` only
   for manual checks, and small hand-made fixtures under `src/test/resources` for tests.
-
-## Documentation and Issues
-
-- `docs/issues/` tracks open findings from code work: one self-contained file per issue, listed in
-  `docs/issues/README.md` with severity and size. When the issue is fixed and verified, delete its file and its row —
-  the commit that fixes it is the record.
-- `docs/chores/` tracks planned clean-ups that are not bugs, with the same rules: one file per chore, listed in
-  `docs/chores/README.md` with severity and size, deleted once done.
 
 ## Coding Standards
 
