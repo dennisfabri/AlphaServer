@@ -10,8 +10,11 @@ import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
 import org.apache.commons.lang3.SystemUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class Collector {
+    private static final Logger log = LoggerFactory.getLogger(Collector.class);
 
     private String name;
     private ByteArrayOutputStream data = new ByteArrayOutputStream();
@@ -33,7 +36,7 @@ public class Collector {
 
                 write();
             } catch (IOException io) {
-                io.printStackTrace();
+                log.error("Could not write collected data", io);
             }
             time = curr;
         }
@@ -80,7 +83,7 @@ public class Collector {
             }
             write();
         } catch (IOException io) {
-            io.printStackTrace();
+            log.error("Could not write collected data", io);
         }
         if (zip != null) {
             zip.close();

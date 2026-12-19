@@ -39,9 +39,11 @@ multi-module project (Java 25, root `pom.xml`, groupId `de.dennisfabri.alphaserv
 - Throw specific exceptions named after the concept and the problem rather than generic `RuntimeException`.
 - Do not swallow exceptions or end with `printStackTrace()`; handle the failure — and tell the operator when a
   connection or device problem stops data from flowing — or propagate it.
-- There is no logging framework yet, and existing code still uses `printStackTrace()` and `System.out`. Do not add new
-  calls of that kind; when a change needs logging, introduce SLF4J for the module deliberately instead of extending
-  the old pattern.
+- Log with SLF4J (`private static final Logger log = LoggerFactory.getLogger(…)`; `logger` in `JCollector`, whose `log`
+  is the text pane). Inside JAuswertung its Logback configuration applies; standalone, `alphaserver-server` brings
+  Logback (optional, so it does not reach JAuswertung) and logs to the console with Logback's default configuration.
+- `System.out`/`System.err` and `printStackTrace()` remain only in the command-line tools (`CollectorCmd`,
+  `FileCollectorCmd`, `FileCollector`, `DataSender`), where the console output is their result. Do not add them elsewhere.
 - Do not log complete event data (names, clubs, results); log message types, counts and ids instead.
 
 ## Build, Test, Run

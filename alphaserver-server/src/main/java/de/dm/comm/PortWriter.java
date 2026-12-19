@@ -8,8 +8,11 @@ import gnu.io.CommPortIdentifier;
 import gnu.io.PortInUseException;
 import gnu.io.SerialPort;
 import gnu.io.UnsupportedCommOperationException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class PortWriter {
+    private static final Logger log = LoggerFactory.getLogger(PortWriter.class);
 
     private SerialPort serialPort;
     private OutputStream outputStream;
@@ -22,7 +25,7 @@ public class PortWriter {
             portId = (CommPortIdentifier) portList.nextElement();
             if (portId.getPortType() == CommPortIdentifier.PORT_SERIAL) {
                 if (portId.getName().equals(port)) {
-                    System.out.println("Found port: " + port);
+                    log.info("Found port: {}", port);
                     break;
                 }
             }
@@ -42,7 +45,7 @@ public class PortWriter {
         }
         serialPort.notifyOnOutputEmpty(true);
 
-        System.out.println("Writing to port: " + port);
+        log.info("Writing to port: {}", port);
     }
 
     public void write(byte b) throws IOException {

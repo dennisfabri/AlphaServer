@@ -11,8 +11,12 @@ import de.dm.ares.data.Index;
 import de.dm.ares.data.LaneStatus;
 import de.dm.ares.data.TimeStorage;
 import de.dm.ares.data.TimeType;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public final class FileReader {
+    private static final Logger log = LoggerFactory.getLogger(FileReader.class);
+
     public static Heat[] readHeats(String file) {
         return readHeats(new String[] { file });
     }
@@ -137,8 +141,8 @@ public final class FileReader {
                     ts.store(Index.TimeInserted, TimeType.Finish, event, heat, lane, Integer.parseInt(btm),
                             LaneStatus.RaceTimes);
                 } catch (NumberFormatException nfe) {
-                    System.err.println("Backuptime in unknown format: " + btm);
                     // Nothing to do
+                    log.warn("Backuptime in unknown format: {}", btm);
                 }
             }
             if (isNumber(tm)) {
