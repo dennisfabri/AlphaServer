@@ -70,12 +70,7 @@
             </dependency>
             <dependency>
                 <groupId>org.lisasp.swing</groupId>
-                <artifactId>filechooser-core</artifactId>
-                <version>${filechooser.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.lisasp.swing</groupId>
-                <artifactId>filechooser-jfx</artifactId>
+                <artifactId>filechooser-platform</artifactId>
                 <version>${filechooser.version}</version>
             </dependency>
             <dependency>

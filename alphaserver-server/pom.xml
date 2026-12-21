@@ -28,11 +28,7 @@
 
 		<dependency>
 			<groupId>org.lisasp.swing</groupId>
-			<artifactId>filechooser-core</artifactId>
-		</dependency>
-		<dependency>
-			<groupId>org.lisasp.swing</groupId>
-			<artifactId>filechooser-jfx</artifactId>
+			<artifactId>filechooser-platform</artifactId>
 		</dependency>
 
 		<dependency>
