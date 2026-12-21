@@ -24,9 +24,8 @@ import javax.swing.JTextArea;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 
-import org.lisasp.swing.filechooser.FileChooserUtils;
+import org.lisasp.swing.filechooser.platform.FileChooserUtils;
 import org.lisasp.swing.filechooser.filefilter.SimpleFileFilter;
-import org.lisasp.swing.filechooser.jfx.FileChooserJFX;
 
 import com.jgoodies.forms.layout.CellConstraints;
 import com.jgoodies.forms.layout.FormLayout;
@@ -204,7 +203,7 @@ public final class JCollector extends JFrame {
     public static void main(String[] args)
             throws TooManyListenersException, IOException, PortInUseException, UnsupportedCommOperationException {
         DesignInit.init();
-        FileChooserUtils.initialize(new FileChooserJFX());
+        FileChooserUtils.initialize();
         JCollector collector = new JCollector();
         collector.start();
     }
